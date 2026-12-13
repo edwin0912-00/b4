@@ -4,9 +4,13 @@ Before Effects is a motion graphics editor for Apple silicon Macs. Animate a lay
 
 [Download the macOS alpha](https://github.com/edwin0912-00/b4/releases/tag/v0.7.0-alpha.1) · [Build from source](docs/public/BUILD.md) · [Contribute](CONTRIBUTING.md)
 
-![The complete three-second render of the Work Area example](docs/images/work-area.gif)
+**Apple silicon · macOS 26.0 or later** · [![macOS build and tests](https://github.com/edwin0912-00/b4/actions/workflows/macos.yml/badge.svg)](https://github.com/edwin0912-00/b4/actions/workflows/macos.yml)
 
-*Rendered from the editable example below. The full composition contains 90 frames. This preview plays at 15 fps.*
+| Arrange layers | Adjust effects | Render the composition |
+| --- | --- | --- |
+| ![Native editor](docs/images/before-effects-workspace.png) | ![Motion and effect controls](docs/images/before-effects-effects-motion.png) | ![Three-second motion example](docs/images/work-area.gif) |
+
+The animation samples the 90-frame composition at 15 fps. The shorter export below uses only the selected range.
 
 ## From a full composition to a short loop
 
@@ -16,9 +20,11 @@ Set the first frame with **B**, move the playhead, then press **N** to include t
 
 Open [work-area-demo.json](fixtures/work-area-demo.json). The blue handles select frames **30 through 74** of a three-second composition. Export the Work Area as a PNG sequence and you get **45 frames** at 30 fps. Double-click the band to restore the full range.
 
+**Measured export** · One 1920 × 1080 PNG sequence took **18.502 seconds** on an Apple M2 Max. The offscreen Qt harness selected Work Area in the release build and timed the call to `exportTo` through `outputFinished`. [The result](docs/public/work-area-run.json) records 45 frames, starting at frame 30. This is a single run.
+
 The [timeline](src/timeline.cpp) edits the range. The [renderer](src/render.cpp) applies the [effect stack](src/effects.cpp) to the layers. [Viewer exposure](src/display_transform.cpp) changes what you see while inspecting the image and leaves the export alone.
 
-The initial alpha targets **Apple Silicon Macs running macOS 26.0 or newer**. The application bundle is named **Before Effects.app**. It is ad-hoc signed and not notarized; macOS may require its standard user approval before opening the downloaded app. Windows, Intel Mac, and Linux builds are not supported in this release.
+The application bundle is named **Before Effects.app**. It is ad-hoc signed and not notarized; macOS may require its standard user approval before opening the downloaded app. Windows, Intel Mac, and Linux builds are not supported in this release.
 
 ## What works in 0.7
 
