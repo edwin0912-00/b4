@@ -76,7 +76,7 @@
     "imageformats"
   ],
   "project_license": "MPL-2.0",
-  "font_license": "SIL-OFL-1.1",
+  "font_license": "OFL-1.1",
   "notices_index": "THIRD-PARTY-NOTICES.md",
   "source_distribution": "Matching QtBase source archive accompanies the same GitHub prerelease",
   "application_binding": "Final executable/source commit/hashes are recorded in Build-Provenance.json and PACKAGE-MANIFEST.json",

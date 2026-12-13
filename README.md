@@ -53,6 +53,19 @@ ctest --test-dir build --output-on-failure
 
 This runs the 14 registered CTest checks. See [Build](docs/public/BUILD.md) for the full environment and release details.
 
+## Credits
+
+The editor and renderer are distributed under **MPL-2.0**. Thanks to the teams behind the components that draw the interface, shape text and read images.
+
+| Component | Role | Terms |
+| --- | --- | --- |
+| [Qt Project](https://www.qt.io/) · QtBase 6.12.0 | Widgets, windows, Cocoa integration | LGPL-3.0-only for this build · [source and relinking](THIRD-PARTY-NOTICES.md) |
+| [Noto Project](fixtures/font/PROVENANCE.txt) | The typeface used in the example projects | [OFL-1.1](fixtures/font/OFL.txt) |
+| [HarfBuzz](https://harfbuzz.github.io/) and [FreeType](https://freetype.org/) | Text shaping and font rendering inside Qt | MIT and FTL or GPL-2.0-only respectively |
+| [PNG Reference Library](https://libpng.org/pub/png/libpng.html) | PNG support inside Qt | libpng terms |
+
+[Full upstream notices](docs/third-party/notices/) · [Runtime inventory](docs/third-party/public-runtime.json)
+
 ## Project status
 
 B4's original code is licensed under [MPL-2.0](LICENSE). Third-party libraries and fonts retain their own licenses; see [third-party notices](THIRD-PARTY-NOTICES.md). Read the [Roadmap](docs/public/ROADMAP.md), [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md), and [code of conduct](CODE_OF_CONDUCT.md) before participating.
