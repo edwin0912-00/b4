@@ -4,6 +4,14 @@ Before Effects is a motion graphics editor for Apple silicon Macs. Animate a lay
 
 [Download the macOS alpha](https://github.com/edwin0912-00/b4/releases/tag/v0.7.0-alpha.1) · [Build from source](docs/public/BUILD.md) · [Contribute](CONTRIBUTING.md)
 
+![The complete three-second render of the Work Area example](docs/images/work-area.gif)
+
+*Rendered from the editable example below. The full composition contains 90 frames. This preview plays at 15 fps.*
+
+## From a full composition to a short loop
+
+Set the first frame with **B**, move the playhead, then press **N** to include the final frame. Drag the middle of the band to try another section without changing its duration.
+
 ![Native Before Effects workspace with editable effects and Work Area](docs/images/before-effects-work-area.png)
 
 Open [work-area-demo.json](fixtures/work-area-demo.json). The blue handles select frames **30 through 74** of a three-second composition. Export the Work Area as a PNG sequence and you get **45 frames** at 30 fps. Double-click the band to restore the full range.
