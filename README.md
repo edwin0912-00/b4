@@ -85,3 +85,5 @@ The editor and renderer are distributed under **MPL-2.0**. Thanks to the teams b
 B4's original code is licensed under [MPL-2.0](LICENSE). Third-party libraries and fonts retain their own licenses; see [third-party notices](THIRD-PARTY-NOTICES.md). Read the [Roadmap](docs/public/ROADMAP.md), [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md), and [code of conduct](CODE_OF_CONDUCT.md) before participating.
 
 General `.aep` import/export, native After Effects plug-in hosting, the wider AE feature set, HDR/color management, 3D, tracking, rotoscoping, and other operating systems remain unsupported or future work. The isolated plug-in experiment is not part of the application.
+
+**Project maintainer** · [Edwin Novak](https://github.com/edwin0912-00) · [MPL-2.0](LICENSE). Existing contributor and third-party notices remain in effect.
