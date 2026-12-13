@@ -1,10 +1,14 @@
 # B4 — Before Effects
 
-B4 is an independent motion-design and compositing editor built in C++20 and Qt. It aims for a familiar After Effects workflow while keeping its implementation, name, and visual assets original. The current codebase is a **0.7.0 developer alpha**; full After Effects capability and interoperability are not complete.
+Before Effects is a motion graphics editor for Apple silicon Macs. Animate a layer, stack effects and render a section of the timeline as an MP4 or PNG sequence. The **0.7.0 developer alpha** uses C++20 and Qt.
 
 [Download the macOS alpha](https://github.com/edwin0912-00/b4/releases/tag/v0.7.0-alpha.1) · [Build from source](docs/public/BUILD.md) · [Contribute](CONTRIBUTING.md)
 
 ![Native Before Effects workspace with editable effects and Work Area](docs/images/before-effects-work-area.png)
+
+Open [work-area-demo.json](fixtures/work-area-demo.json). The blue handles select frames **30 through 74** of a three-second composition. Export the Work Area as a PNG sequence and you get **45 frames** at 30 fps. Double-click the band to restore the full range.
+
+The [timeline](src/timeline.cpp) edits the range. The [renderer](src/render.cpp) applies the [effect stack](src/effects.cpp) to the layers. [Viewer exposure](src/display_transform.cpp) changes what you see while inspecting the image and leaves the export alone.
 
 The initial alpha targets **Apple Silicon Macs running macOS 26.0 or newer**. The application bundle is named **Before Effects.app**. It is ad-hoc signed and not notarized; macOS may require its standard user approval before opening the downloaded app. Windows, Intel Mac, and Linux builds are not supported in this release.
 
@@ -16,7 +20,7 @@ The initial alpha targets **Apple Silicon Macs running macOS 26.0 or newer**. Th
 - Viewer channel inspection, independent viewing exposure, transform-only motion blur, and a saved Work Area for preview and render ranges.
 - PNG sequence and H.264/AAC MP4 export.
 
-These are original Before Effects policies and implementations. The alpha does not claim pixel or interaction parity for unmeasured After Effects behavior. See [Effects, viewing and motion](docs/effects-motion.md) and [Work Area](docs/work-area.md) for exact controls, defaults, and limits. [Features](docs/public/FEATURES.md) lists what is and is not implemented.
+See [Effects, viewing and motion](docs/effects-motion.md) and [Work Area](docs/work-area.md) for exact controls, defaults, and limits. [Features](docs/public/FEATURES.md) lists what is and is not implemented.
 
 ## Open the examples
 
@@ -53,4 +57,4 @@ This runs the 14 registered CTest checks. See [Build](docs/public/BUILD.md) for 
 
 B4's original code is licensed under [MPL-2.0](LICENSE). Third-party libraries and fonts retain their own licenses; see [third-party notices](THIRD-PARTY-NOTICES.md). Read the [Roadmap](docs/public/ROADMAP.md), [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md), and [code of conduct](CODE_OF_CONDUCT.md) before participating.
 
-General `.aep` import/export, native After Effects plug-in hosting, the wider AE feature set, HDR/color management, 3D, tracking, rotoscoping, and other operating systems remain unsupported or future work. The isolated plug-in experiment is not part of the application. No public build should be described as full After Effects parity.
+General `.aep` import/export, native After Effects plug-in hosting, the wider AE feature set, HDR/color management, 3D, tracking, rotoscoping, and other operating systems remain unsupported or future work. The isolated plug-in experiment is not part of the application.
