@@ -1,5 +1,4 @@
 build*/
-.omx/
 deliveries/
 .DS_Store
 __pycache__/

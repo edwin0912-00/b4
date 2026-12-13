@@ -10,7 +10,7 @@ Before Effects is a motion graphics editor for Apple silicon Macs. Animate a lay
 | --- | --- | --- |
 | ![Native editor](docs/images/before-effects-workspace.png) | ![Motion and effect controls](docs/images/before-effects-effects-motion.png) | ![Three-second motion example](docs/images/work-area.gif) |
 
-The animation samples the 90-frame composition at 15 fps. The shorter export below uses only the selected range.
+The first two views show [the original scene](fixtures/original-scene.json) and [the effects example](fixtures/effects-motion-demo.json). The animation samples the 90-frame composition at 15 fps. The shorter export below uses only the selected range.
 
 ## From a full composition to a short loop
 
@@ -20,7 +20,7 @@ Set the first frame with **B**, move the playhead, then press **N** to include t
 
 Open [work-area-demo.json](fixtures/work-area-demo.json). The blue handles select frames **30 through 74** of a three-second composition. Export the Work Area as a PNG sequence and you get **45 frames** at 30 fps. Double-click the band to restore the full range.
 
-**Measured export** · One 1920 × 1080 PNG sequence took **18.502 seconds** on an Apple M2 Max. The offscreen Qt harness selected Work Area in the release build and timed the call to `exportTo` through `outputFinished`. [The result](docs/public/work-area-run.json) records 45 frames, starting at frame 30. This is a single run.
+**Measured export** · One 1920 × 1080 PNG sequence took **18.502 seconds** on an Apple M2 Max. A temporary offscreen Qt harness (`bench`, separate from the shipped executable) selected Work Area in the release build and timed the call to `exportTo` through `outputFinished`. [The result](docs/public/work-area-run.json) records the timing output and 45 frames starting at frame 30. This is a single run.
 
 The [timeline](src/timeline.cpp) edits the range. The [renderer](src/render.cpp) applies the [effect stack](src/effects.cpp) to the layers. [Viewer exposure](src/display_transform.cpp) changes what you see while inspecting the image and leaves the export alone.
 

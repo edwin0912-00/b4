@@ -1,4 +1,4 @@
-# Effects, viewing and motion in Before Effects 0.6
+# Effects, viewing and motion in Before Effects 0.7
 
 These controls operate in the native CPU renderer. Their parameter policies and sampling kernel are original implementations; they have not been measured for pixel equivalence with After Effects.
 
@@ -60,6 +60,6 @@ This implementation does **not** yet blur motion inside footage pixels, animated
 
 ## Project compatibility
 
-New projects save as native schema 4. Schemas 1–3 migrate with motion blur off and existing curves/media unchanged; old project files are not rewritten merely by opening them. Use Save As to preserve an older file. The new effect types and motion-blur fields are not understood by older Before Effects versions.
+Version 0.6 saved schema 4. Version 0.7 saves [schema 5 with work areas](work-area.md). Schemas 1–3 migrate with motion blur off and existing curves/media unchanged; old project files are not rewritten merely by opening them. Use Save As to preserve an older file. The new effect types and motion-blur fields are not understood by older Before Effects versions.
 
 General `.aep` interchange and native AE-plugin hosting are separate unfinished tracks. The isolated host experiment is not loaded by the application.

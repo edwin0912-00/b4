@@ -3,5 +3,13 @@
     "error": "",
     "firstFrame": "30",
     "requestedFrames": "45",
-    "state": "complete"
+    "state": "complete",
+    "elapsedSeconds": 18.502,
+    "machine": "Apple M2 Max",
+    "sourceRevision": "da612dc1069ab05c6cf206cf56ae75026811d8ea",
+    "fixture": "fixtures/work-area-demo.json",
+    "configuration": "Release, Qt offscreen, PNG sequence",
+    "measurement": "QElapsedTimer from exportTo to outputFinished, renderTimeSpan index 1",
+    "harnessOutput": "elapsed_ms=18502 complete frames=45",
+    "command": "QT_QPA_PLATFORM=offscreen bench --open fixtures/work-area-demo.json --export bench-frames --quit-after-export"
 }
