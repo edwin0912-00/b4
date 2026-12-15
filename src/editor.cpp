@@ -302,9 +302,9 @@ Id precompose(Project &p, Id comp, const std::vector<Id> &selected) {
 }
 Editor::Editor(Project p, QObject *parent) : QObject(parent), document_(std::move(p)), undo_(this) {
     validateProject(document_);
-    // ponytail: whole-document snapshots, capped at 100 commands; use delta commands if metadata grows.
+    // Whole-document snapshots, capped at 100 commands; use delta commands if metadata grows.
     undo_.setUndoLimit(100);
-    // ponytail: keys are identified by time; clear selection on undo after merges.
+    // Keys are identified by time; clear selection on undo after merges.
     // Stable key IDs are needed if history must restore key selection itself.
     connect(&undo_, &QUndoStack::indexChanged, this, [this, previous = 0](int index) mutable {
         if (index < previous)

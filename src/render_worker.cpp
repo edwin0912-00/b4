@@ -350,7 +350,7 @@ void RenderWorker::run() {
         timer.start();
         try {
             cache.setMaxCost(cacheMiB * 1024 * 1024);
-            // ponytail: invalidate all previews per revision; add dependency invalidation only after
+            // Invalidate all previews per revision; add dependency invalidation only after
             // profiling.
             if (revision != request.revision || assets.baseDirectory != request.baseDirectory) {
                 cache.clear();

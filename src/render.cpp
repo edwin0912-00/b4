@@ -155,7 +155,7 @@ std::shared_ptr<const Frame> cacheRaster(const QString &key, Frame frame, Assets
     auto shared = std::make_shared<const Frame>(std::move(frame));
     if (!fits)
         return shared;
-    // ponytail: flush derived rasters at the budget; use LRU if measured churn warrants it.
+    // Flush derived rasters at the budget; use LRU if measured churn warrants it.
     if (assets.sourceBytes + bytes > assets.sourceBudget - assets.pinnedBytes) {
         assets.sources.clear();
         assets.sourceBytes = 0;
@@ -172,7 +172,7 @@ std::shared_ptr<const Frame> source(const Project &p, const Layer &l, Assets &as
         const auto &a = asset(p, l.source);
         const auto path = QDir(assets.baseDirectory).absoluteFilePath(a.path);
         const auto id = a.sha256 + ":" + path;
-        // ponytail: four retained decoders bound native frame/index memory; revisit for large multicam comps.
+        // Four retained decoders bound native frame/index memory; revisit for large multicam comps.
         if (!assets.movies.contains(id) && assets.movies.size() >= 4)
             assets.movies.erase(assets.movies.begin());
         auto &reader = assets.movies[id];
@@ -304,7 +304,7 @@ struct RenderPass {
 size_t frameBytes(const Frame &frame) { return frame.pixels.size() * sizeof(Pixel); }
 
 size_t effectScratchBytes(const Layer &layer, size_t frameSize) {
-    // ponytail: reserve peak scratch per enabled type; tighten neutral-effect budgets if profiling needs it.
+    // Reserve peak scratch per enabled type; tighten neutral-effect budgets if profiling needs it.
     return std::any_of(layer.effects.begin(), layer.effects.end(), [](const Effect &effect) {
                return effect.enabled &&
                       (effect.type == "motion.rgb-split" || effect.type == "motion.gaussian-blur");

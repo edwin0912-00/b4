@@ -211,7 +211,7 @@ struct MovieSource::Impl {
                 [reader addOutput:output];
                 if (![reader startReading])
                     fail(reader.error.localizedDescription);
-                // ponytail: keep reader calls on this thread; use async output if one-read cancellation
+                // Keep reader calls on this thread; use async output if one-read cancellation
                 // latency becomes measurable.
                 while (true) {
                     cancelled(stop);
@@ -386,7 +386,7 @@ PcmSource::PcmSource(const QString &path, const QString &expected, std::stop_tok
         [reader addOutput:output];
         if (![reader startReading])
             fail(reader.error.localizedDescription);
-        // ponytail: keep reader calls on this thread; use async output if one-buffer cancellation
+        // Keep reader calls on this thread; use async output if one-buffer cancellation
         // latency becomes measurable.
         while (true) {
             cancelled(stop);
@@ -481,7 +481,7 @@ std::shared_ptr<PcmSource> pcmSource(const QString &path, const QString &hash, s
     }
     auto result = std::make_shared<PcmSource>(path, hash, stop);
     std::lock_guard lock(mutex);
-    // ponytail: evict unreferenced decoded sources above a1GiB soft budget; active clips retain their cache.
+    // Evict unreferenced decoded sources above a1GiB soft budget; active clips retain their cache.
     std::uint64_t bytes = 0;
     for (const auto &[key, p] : cache)
         bytes += p.source->frames() * 8;
